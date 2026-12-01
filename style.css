@@ -2003,16 +2003,16 @@ h2.big,.contact h2,.jhead h2{font-weight:800!important;text-transform:none!impor
 @media(prefers-reduced-motion:reduce){.mq{transform:rotate(-2.4deg)!important}}
 /* skills band: straight, full-bleed, between the case studies and "More design work" */
 .sband{position:relative;margin:clamp(48px,7vw,96px) calc(50% - 50vw) 0;width:100vw;overflow:hidden;background:#14110F;color:#fff;padding:12px 0;transform:none}
-.sbt{padding:0!important;margin:0!important;display:flex;flex-direction:row!important;width:max-content;animation:mqs 38s linear infinite}
-.sbt>div{display:flex;align-items:center;flex:none}
-.sbt span{font-family:'Inter Tight','Google Sans',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(.95rem,1.45vw,1.3rem);letter-spacing:-.01em;padding:0 clamp(16px,2vw,28px);white-space:nowrap}
-.sbt i{font-style:normal;color:#F6DB69;font-size:1rem}
-.sband:hover .sbt{animation-play-state:paused}
+.skt{padding:0!important;margin:0!important;display:flex;flex-direction:row!important;width:max-content;animation:mqs 38s linear infinite}
+.skt>div{display:flex;align-items:center;flex:none}
+.skt span{font-family:'Inter Tight','Google Sans',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(.95rem,1.45vw,1.3rem);letter-spacing:-.01em;padding:0 clamp(16px,2vw,28px);white-space:nowrap}
+.skt i{font-style:normal;color:#F6DB69;font-size:1rem}
+.sband:hover .skt{animation-play-state:paused}
 .work{overflow-x:clip}
 :root[data-theme="dark"] .sband{background:var(--neon,#CEFE1C);color:#08090A}
-:root[data-theme="dark"] .sband .sbt span,:root[data-theme="dark"] .sband .sbt i{color:#08090A}
-@media(prefers-reduced-motion:reduce){.sbt{animation:none;transform:none;flex-wrap:wrap;width:100%;justify-content:center}.sbt>div:nth-child(2){display:none}}
+:root[data-theme="dark"] .sband .skt span,:root[data-theme="dark"] .sband .skt i{color:#08090A}
+@media(prefers-reduced-motion:reduce){.skt{animation:none;transform:none;flex-wrap:wrap;width:100%;justify-content:center}.skt>div:nth-child(2){display:none}}
 /* skills band: slimmer */
 .sband{padding:11px 0}
-.sbt span{font-size:clamp(.9rem,1.35vw,1.2rem);padding:0 clamp(14px,1.8vw,26px);line-height:1.1}
-.sbt i{font-size:.8rem}
+.skt span{font-size:clamp(.9rem,1.35vw,1.2rem);padding:0 clamp(14px,1.8vw,26px);line-height:1.1}
+.skt i{font-size:.8rem}
