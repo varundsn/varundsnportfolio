@@ -5,7 +5,7 @@ const TODO='TODO';
 const SITE={
  siteUrl:'https://varundsnportfolio.vercel.app', /* TODO: confirm the live domain, then update <link rel="canonical">, og:url, og:image and the JSON-LD in <head> to match */
  contact:{email:'varunsdusane@gmail.com',phone:'+91 93731 38407',phoneHref:'tel:+919373138407'},
- links:{email:'mailto:varunsdusane@gmail.com',linkedin:'https://www.linkedin.com/in/varundusane/',behance:'https://www.behance.net/varundusane'},
+ links:{email:'mailto:varunsdusane@gmail.com',linkedin:'https://www.linkedin.com/in/varundusane/',behance:'https://www.behance.net/varundusane',instagram:'https://www.instagram.com/varundsn/'},
  resume:{
   pdf:'resume.pdf',          /* upload your PDF to the site root with this name (see README.md) */
   pdfReady:false,           /* set to true once resume.pdf is uploaded; until then the Google Drive link is used */
