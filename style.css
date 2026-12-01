@@ -2013,6 +2013,6 @@ h2.big,.contact h2,.jhead h2{font-weight:800!important;text-transform:none!impor
 :root[data-theme="dark"] .sband .sbt span,:root[data-theme="dark"] .sband .sbt i{color:#08090A}
 @media(prefers-reduced-motion:reduce){.sbt{animation:none;transform:none;flex-wrap:wrap;width:100%;justify-content:center}.sbt>div:nth-child(2){display:none}}
 /* skills band: slimmer */
-.sband{padding:7px 0}
-.sbt span{font-size:clamp(.8rem,1.15vw,1.05rem);padding:0 clamp(14px,1.8vw,26px);line-height:1.1}
+.sband{padding:11px 0}
+.sbt span{font-size:clamp(.9rem,1.35vw,1.2rem);padding:0 clamp(14px,1.8vw,26px);line-height:1.1}
 .sbt i{font-size:.8rem}
