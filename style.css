@@ -2019,3 +2019,6 @@ h2.big,.contact h2,.jhead h2{font-weight:800!important;text-transform:none!impor
 /* skills band sits on the seam where the home cover meets the case studies */
 .sband{margin:-22px 0 0!important;width:100%!important;z-index:30}
 @media(min-width:1001px){.sband{transform:translateY(-72px)!important}}
+
+/* global coral route line removed (looked like a draggable scroller) */
+#route{display:none!important}
