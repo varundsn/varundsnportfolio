@@ -1016,8 +1016,11 @@ requestAnimationFrame(frame);
 /* ======================= HOME: typed headline word with caret ======================= */
 (function(){
   const typed=$('#ahTyped'),chip=$('#ahChip');if(!typed||!chip)return;
-  const W=[['apps','#1E5B3F','#D6F25A'],['websites','#1B4F8A','#BFDDFB'],['products','#A8431F','#FFD2B3'],['social media','#5B3BA8','#E3D8FA'],['brands','#8A5A00','#FBE49A']];
-  let wi=0;const paint=()=>{chip.style.setProperty('--tc',W[wi][1]);chip.style.setProperty('--hc',W[wi][2])};paint();
+  const W=[['apps','#1E5B3F','#B8E62E','#F0FF8A'],['websites','#1B4F8A','#8EC5FF','#D9ECFF'],['products','#A8431F','#FFA877','#FFE0C9'],['social media','#5B3BA8','#C4A8FF','#EEE6FF'],['brands','#8A5A00','#FFC93C','#FFF0B3']];
+  let wi=0;const paint=()=>{chip.style.setProperty('--tc',W[wi][1]);chip.style.setProperty('--g1',W[wi][2]);chip.style.setProperty('--g2',W[wi][3])};paint();
+  /* reserve the widest word so the line never shifts while typing */
+  const slot=chip.parentElement,fit=()=>{if(matchMedia('(max-width:700px)').matches){slot.style.removeProperty('--slot');return}const m=chip.cloneNode(true);m.removeAttribute('id');m.querySelector('#ahTyped')&&m.querySelector('#ahTyped').removeAttribute('id');m.style.cssText='position:absolute;visibility:hidden;left:0;top:0';slot.appendChild(m);const t=m.firstElementChild;let mx=0;W.forEach(w=>{t.textContent=w[0];mx=Math.max(mx,m.getBoundingClientRect().width)});slot.removeChild(m);slot.style.setProperty('--slot',Math.ceil(mx)+'px')};
+  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);
   if(RM)return;
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const type=async t=>{chip.classList.add('typing');for(let n=1;n<=t.length;n++){typed.textContent=t.slice(0,n);await sleep(75+Math.random()*55)}chip.classList.remove('typing')};
