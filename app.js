@@ -1016,7 +1016,7 @@ requestAnimationFrame(frame);
 /* ======================= HOME: typed headline word with caret ======================= */
 (function(){
   const typed=$('#ahTyped'),chip=$('#ahChip');if(!typed||!chip)return;
-  const W=[['apps','#1E5B3F','#B8E62E','#F0FF8A','#D6FF4A'],['websites','#1B4F8A','#8EC5FF','#D9ECFF','#9CCBFF'],['products','#A8431F','#FFA877','#FFE0C9','#FFB98A'],['social media','#5B3BA8','#C4A8FF','#EEE6FF','#CDB6FF'],['brands','#8A5A00','#FFC93C','#FFF0B3','#FFD45E']];
+  const W=[['Apps','#1E5B3F','#B8E62E','#F0FF8A','#D6FF4A'],['Websites','#1B4F8A','#8EC5FF','#D9ECFF','#9CCBFF'],['Logos','#A8431F','#FFA877','#FFE0C9','#FFB98A'],['Branding','#5B3BA8','#C4A8FF','#EEE6FF','#CDB6FF'],['Packaging','#8A5A00','#FFC93C','#FFF0B3','#FFD45E'],['Experiences','#0F6B66','#7FE0D2','#D6F7F2','#8FE8DC']];
   let wi=0;const paint=()=>{chip.style.setProperty('--tc',W[wi][1]);chip.style.setProperty('--g1',W[wi][2]);chip.style.setProperty('--g2',W[wi][3]);chip.style.setProperty('--tcd',W[wi][4])};paint();
   if(RM)return;
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
