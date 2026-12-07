@@ -1013,16 +1013,22 @@ requestAnimationFrame(frame);
     const fs=$$('iframe[data-src]');const o2=new IntersectionObserver(es2=>es2.forEach(e=>{if(e.isIntersecting){const f=e.target;if(f.dataset.src){f.src=f.dataset.src;f.removeAttribute('data-src')}o2.unobserve(f)}}),{rootMargin:'500px 0px'});fs.forEach(f=>o2.observe(f))},{rootMargin:'200px 0px'});
   o.observe(w)})();
 
-/* ======================= HOME: rotating highlighted headline word ======================= */
+/* ======================= HOME: typed headline word with caret ======================= */
 (function(){
-  const rot=$('#ahRot'),ww=$('#ahWW');if(!rot||!ww)return;
-  const ws=$$('.ah-w',ww);let i=0,timer=null;
-  const size=()=>{ww.style.setProperty('--ww',ws[i].getBoundingClientRect().width+'px');rot.style.setProperty('--hc',ws[i].dataset.c||'#C8F135')};
-  ww.style.transition='none';size();requestAnimationFrame(()=>requestAnimationFrame(()=>{ww.style.transition=''}));
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{ww.style.transition='none';size();requestAnimationFrame(()=>{ww.style.transition=''})});
-  addEventListener('resize',()=>{ww.style.transition='none';size();requestAnimationFrame(()=>{ww.style.transition=''})});
-  if(RM||ws.length<2)return;
-  const step=()=>{const p=ws[i];i=(i+1)%ws.length;const n=ws[i];p.classList.remove('is-on');p.classList.add('is-out');n.classList.remove('is-out');n.classList.add('is-on');size();setTimeout(()=>p.classList.remove('is-out'),1000)};
-  const start=()=>{if(!timer)timer=setInterval(step,2600)},stop=()=>{clearInterval(timer);timer=null};
-  start();document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+  const typed=$('#ahTyped'),chip=$('#ahChip');if(!typed||!chip)return;
+  const W=[['apps','#1E5B3F','#D6F25A'],['websites','#1B4F8A','#BFDDFB'],['products','#A8431F','#FFD2B3'],['social media','#5B3BA8','#E3D8FA'],['brands','#8A5A00','#FBE49A']];
+  let wi=0;const paint=()=>{chip.style.setProperty('--tc',W[wi][1]);chip.style.setProperty('--hc',W[wi][2])};paint();
+  if(RM)return;
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  const type=async t=>{chip.classList.add('typing');for(let n=1;n<=t.length;n++){typed.textContent=t.slice(0,n);await sleep(75+Math.random()*55)}chip.classList.remove('typing')};
+  const erase=async()=>{chip.classList.add('typing');while(typed.textContent.length){typed.textContent=typed.textContent.slice(0,-1);await sleep(36)}chip.classList.remove('typing')};
+  (async()=>{
+    const h=document.documentElement;
+    while(h.classList.contains('hf-pre')&&!h.classList.contains('hf-3'))await sleep(120);
+    typed.textContent='';await sleep(700);await type(W[0][0]);
+    for(;;){
+      await sleep(2000);while(document.hidden)await sleep(400);
+      await erase();wi=(wi+1)%W.length;await sleep(260);paint();await type(W[wi][0]);
+    }
+  })();
 })();
