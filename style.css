@@ -2064,15 +2064,14 @@ html.hf-pre:not(.hf-3) .ah-card{animation:none;opacity:0}
 @property --g2{syntax:'<color>';inherits:true;initial-value:#EDE6FF}
 .ah-lines{display:inline-flex;align-items:flex-start;gap:.26em;white-space:nowrap}
 .ah-l1{line-height:1.12}
-.ah-chip{position:relative;isolation:isolate;display:inline-flex;align-items:flex-start;overflow:hidden;color:var(--tc,#5A36D6);background:linear-gradient(100deg,color-mix(in srgb,var(--g1) 42%,transparent),color-mix(in srgb,var(--g2) 28%,transparent));padding:0 .12em 0 .1em;border-radius:0;line-height:1.12;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:--g1 .8s ease,--g2 .8s ease,color .8s ease}
+.ah-chip{position:relative;isolation:isolate;display:inline-block;overflow:hidden;min-width:.9em;color:var(--tc,#5A36D6);background:linear-gradient(100deg,color-mix(in srgb,var(--g1) 42%,transparent),color-mix(in srgb,var(--g2) 28%,transparent));padding:0 .12em 0 .1em;border-radius:0;line-height:1.12;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:--g1 .5s ease,--g2 .5s ease,color .5s ease}
 .ah-chip::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 48%)}
 .ah-chip::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);background-size:260% 100%;background-position:150% 0;animation:ahSheen 2.8s ease-in-out infinite}
 @keyframes ahSheen{0%{background-position:150% 0}65%,100%{background-position:-60% 0}}
-.ah-ww{position:relative;z-index:1;display:block;height:1.12em;width:var(--ww,4.6em);overflow:hidden;transition:width .8s cubic-bezier(.65,0,.35,1)}
-.ah-w{position:absolute;left:0;top:0;white-space:nowrap;line-height:1.12;color:var(--wc);transform:translateY(60%);opacity:0;transition:transform .8s cubic-bezier(.65,0,.35,1),opacity .6s ease}
-.ah-w.is-on{transform:none;opacity:1}.ah-w.is-out{transform:translateY(-60%);opacity:0}
-.ah-dot{position:relative;z-index:1}
-:root[data-theme="dark"] .ah-w{color:var(--wcd)}
+.ah-chip>*{position:relative;z-index:1}
+.ah-caret{display:inline-block;width:.07em;height:.9em;margin-left:.03em;vertical-align:-.08em;border-radius:1px;background:currentColor;animation:ahBlink 1.05s steps(1) infinite}
+.ah-chip.typing .ah-caret{animation:none}
+@keyframes ahBlink{50%{opacity:0}}
 :root[data-theme="dark"] .ah-chip{color:var(--tcd,#CDB6FF);background:linear-gradient(100deg,color-mix(in srgb,var(--g1) 26%,transparent),color-mix(in srgb,var(--g2) 14%,transparent));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 :root[data-theme="dark"] .ah-chip::after{opacity:.5}
 
@@ -2109,6 +2108,6 @@ html.hf-pre:not(.hf-3) .ah-in{animation:none;opacity:0}
 }
 @media(prefers-reduced-motion:reduce){
   .ah-card,.ah-in{animation:none!important;opacity:1}
-  .ah-chip::after{animation:none;opacity:0}.ah-ww,.ah-w,.ah-chip{transition:none}
+  .ah-chip::after{animation:none;opacity:0}.ah-caret{display:none}
   .ah-n2{animation:none;background:none;color:var(--ah-fg)}
 }

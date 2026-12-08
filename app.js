@@ -1013,17 +1013,22 @@ requestAnimationFrame(frame);
     const fs=$$('iframe[data-src]');const o2=new IntersectionObserver(es2=>es2.forEach(e=>{if(e.isIntersecting){const f=e.target;if(f.dataset.src){f.src=f.dataset.src;f.removeAttribute('data-src')}o2.unobserve(f)}}),{rootMargin:'500px 0px'});fs.forEach(f=>o2.observe(f))},{rootMargin:'200px 0px'});
   o.observe(w)})();
 
-/* ======================= HOME: rotating headline word (fade + slide, colours change together) ======================= */
+/* ======================= HOME: typed headline word with caret (colours change with the word) ======================= */
 (function(){
-  const chip=$('#ahChip'),ww=$('#ahWW');if(!chip||!ww)return;
-  const ws=$$('.ah-w',ww);let i=0,timer=null;
-  const paint=()=>{const d=ws[i].dataset;chip.style.setProperty('--tc',d.tc);chip.style.setProperty('--g1',d.g1);chip.style.setProperty('--g2',d.g2);chip.style.setProperty('--tcd',d.tcd)};
-  const size=()=>ww.style.setProperty('--ww',ws[i].getBoundingClientRect().width+'px');
-  const snap=()=>{ww.style.transition='none';size();requestAnimationFrame(()=>requestAnimationFrame(()=>{ww.style.transition=''}))};
-  paint();snap();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(snap);addEventListener('resize',snap);
-  if(RM||ws.length<2)return;
-  const step=()=>{const p=ws[i];i=(i+1)%ws.length;const n=ws[i];p.classList.remove('is-on');p.classList.add('is-out');n.classList.remove('is-out');n.classList.add('is-on');paint();size();setTimeout(()=>p.classList.remove('is-out'),1000)};
-  const start=()=>{if(!timer)timer=setInterval(step,2800)},stop=()=>{clearInterval(timer);timer=null};
-  const h=document.documentElement;const go=()=>{if(h.classList.contains('hf-pre')&&!h.classList.contains('hf-3'))return setTimeout(go,150);start()};go();
-  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+  const typed=$('#ahTyped'),chip=$('#ahChip');if(!typed||!chip)return;
+  const W=[['Branding','#5A36D6','#BBA6FF','#EDE6FF','#CDB6FF'],['Websites','#1F5FBF','#A6C8FF','#E3EEFF','#A9CDFF'],['Apps','#0A2FE0','#7C93FF','#E1E6FF','#9DB0FF'],['Packaging','#C4500A','#FFB27A','#FFE6D2','#FFB27A'],['Digital Products','#1E6B3A','#9BE3AE','#E0F8E6','#A6E8B8'],['Experiences','#C0246F','#FFA6CC','#FFE3F0','#FFB3D4']];
+  let wi=0;const paint=()=>{const w=W[wi];chip.style.setProperty('--tc',w[1]);chip.style.setProperty('--g1',w[2]);chip.style.setProperty('--g2',w[3]);chip.style.setProperty('--tcd',w[4])};paint();
+  if(RM)return;
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  const type=async t=>{chip.classList.add('typing');for(let n=1;n<=t.length;n++){typed.textContent=t.slice(0,n);await sleep(75+Math.random()*55)}chip.classList.remove('typing')};
+  const erase=async()=>{chip.classList.add('typing');while(typed.textContent.length){typed.textContent=typed.textContent.slice(0,-1);await sleep(36)}chip.classList.remove('typing')};
+  (async()=>{
+    const h=document.documentElement;
+    while(h.classList.contains('hf-pre')&&!h.classList.contains('hf-3'))await sleep(120);
+    typed.textContent='';await sleep(700);await type(W[0][0]);
+    for(;;){
+      await sleep(2000);while(document.hidden)await sleep(400);
+      await erase();wi=(wi+1)%W.length;await sleep(260);paint();await type(W[wi][0]);
+    }
+  })();
 })();
