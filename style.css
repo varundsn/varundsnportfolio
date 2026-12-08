@@ -2111,3 +2111,8 @@ html.hf-pre:not(.hf-3) .ah-in{animation:none;opacity:0}
   .ah-chip::after{animation:none;opacity:0}.ah-caret{display:none}
   .ah-n2{animation:none;background:none;color:var(--ah-fg)}
 }
+
+/* skills ribbon: slightly bigger */
+.sband{padding:15px 0}
+.skt span{font-size:clamp(1.1rem,1.75vw,1.55rem);padding:0 clamp(18px,2.2vw,32px)}
+.skt i{font-size:1rem}
