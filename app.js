@@ -1052,7 +1052,7 @@ requestAnimationFrame(frame);
   if(!me||!ph||!ring)return;
   const fine=matchMedia('(pointer:fine)').matches;
   let tx=0,ty=0,x=0,y=0,r=0,tr=0,raf=0,wander=false,t0=0;
-  const R=()=>me.offsetWidth*.25;
+  const R=()=>me.offsetWidth*.36;
   const set=()=>{for(const el of [me,ph])for(const[k,v]of[['--mx',x.toFixed(1)+'px'],['--my',y.toFixed(1)+'px'],['--rr',r.toFixed(1)+'px']])el.style.setProperty(k,v);
     ring.style.opacity=r>2?1:0};
   const tick=t=>{

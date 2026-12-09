@@ -2158,10 +2158,11 @@ html.hf-pre:not(.hf-3) .ah-orbit{animation:none;opacity:0}
 @keyframes ahXf{0%{opacity:0}5%,33%{opacity:1}38%,100%{opacity:0}}
 .ah-card.me{overflow:hidden}
 .ah-av{position:absolute;inset:0;background:#fff}
-.ah-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.ah-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ah-ph{position:absolute;inset:0;background:#fff;--rr:0px;--mx:50%;--my:50%;
   -webkit-mask-image:radial-gradient(circle var(--rr) at var(--mx) var(--my),transparent calc(var(--rr) - 1.5px),#000 var(--rr));mask-image:radial-gradient(circle var(--rr) at var(--mx) var(--my),transparent calc(var(--rr) - 1.5px),#000 var(--rr))}
 .ah-ring{position:absolute;left:calc(var(--mx,50%) - var(--rr,0px));top:calc(var(--my,50%) - var(--rr,0px));width:calc(var(--rr,0px)*2);height:calc(var(--rr,0px)*2);border-radius:50%;box-sizing:border-box;border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(20,17,15,.28),0 10px 28px rgba(20,17,15,.22);pointer-events:none;opacity:0}
 .ah-card.me{--rr:0px;--mx:50%;--my:50%}
 @media(max-width:1179px){.ah-orbit{display:none}}
 @media(prefers-reduced-motion:reduce){.ah-orbit{animation:none}.ah-oi,.ah-oi img{animation:none}.ah-oi img:first-child{opacity:1}}
+.ah-card.me .ah-av img{left:0;top:0;bottom:auto;height:100%;width:100%;transform:none}
