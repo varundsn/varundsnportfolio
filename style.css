@@ -2142,27 +2142,20 @@ html.hf-pre:not(.hf-3) .ah-note path,html.hf-pre:not(.hf-3) .ah-note span{animat
 @media(max-width:1179px){.ah-note{display:none}.ah-card.me{transform:none}}
 @media(prefers-reduced-motion:reduce){.ah-card,.ah-card.me{transform:none}.ah-note path{animation:none;stroke-dashoffset:0}.ah-note span{animation:none;opacity:1}}
 
-/* ===== HOME v7: orbiting work cards + avatar reveal ===== */
+/* ===== HOME v7: orbiting storyboard cards ===== */
 @property --rot{syntax:'<angle>';inherits:true;initial-value:0deg}
 .ah-strip .me{z-index:3}
-.ah-orbit{position:absolute;left:50%;top:50%;width:0;height:0;z-index:1;pointer-events:none;--rx:calc(var(--u)*33);--ry:calc(var(--u)*3.4);
-  transform:translate3d(calc(var(--px)*-10px),calc(var(--py)*-6px),0);animation:ahSpin 44s linear infinite,ahOrbIn 1s ease .5s both}
+.ah-orbit{position:absolute;left:50%;top:50%;width:0;height:0;z-index:1;pointer-events:none;--rx:calc(var(--u)*38.5);--ry:calc(var(--u)*3.4);
+  transform:translate3d(calc(var(--px)*-10px),calc(var(--py)*-6px),0);animation:ahSpin 48s linear infinite,ahOrbIn 1s ease .5s both}
 @keyframes ahSpin{to{--rot:360deg}}
 @keyframes ahOrbIn{from{opacity:0}}
 html.hf-pre:not(.hf-3) .ah-orbit{animation:none;opacity:0}
-.ah-oc{--a:calc(var(--rot) + var(--o));position:absolute;left:0;top:0;width:calc(var(--u)*8.4);height:calc(var(--u)*11.4);
+.ah-oc{--a:calc(var(--rot) + var(--o));position:absolute;left:0;top:0;width:calc(var(--u)*10.2);height:calc(var(--u)*10.2);
   translate:calc(-50% + sin(var(--a))*var(--rx)) calc(-50% + cos(var(--a))*var(--ry));
-  scale:calc(.9 + cos(var(--a))*.1);rotate:calc(sin(var(--a))*-5deg);opacity:calc(.82 + cos(var(--a))*.18)}
-.ah-oi{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:var(--cc,#fff);border:1px solid var(--ah-bd);box-shadow:var(--ah-sh);animation:ahFl var(--fd,8s) ease-in-out infinite;--rz:1.6deg}
-.ah-oi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:ahXf 9s linear calc(var(--j)*3s + var(--s,0s)) infinite both}
-@keyframes ahXf{0%{opacity:0}5%,33%{opacity:1}38%,100%{opacity:0}}
-.ah-card.me{overflow:hidden}
-.ah-av{position:absolute;inset:0;background:#fff}
-.ah-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ah-ph{position:absolute;inset:0;background:#fff;--rr:0px;--mx:50%;--my:50%;
-  -webkit-mask-image:radial-gradient(circle var(--rr) at var(--mx) var(--my),transparent calc(var(--rr) - 1.5px),#000 var(--rr));mask-image:radial-gradient(circle var(--rr) at var(--mx) var(--my),transparent calc(var(--rr) - 1.5px),#000 var(--rr))}
-.ah-ring{position:absolute;left:calc(var(--mx,50%) - var(--rr,0px));top:calc(var(--my,50%) - var(--rr,0px));width:calc(var(--rr,0px)*2);height:calc(var(--rr,0px)*2);border-radius:50%;box-sizing:border-box;border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(20,17,15,.28),0 10px 28px rgba(20,17,15,.22);pointer-events:none;opacity:0}
-.ah-card.me{--rr:0px;--mx:50%;--my:50%}
+  scale:calc(.9 + cos(var(--a))*.1);rotate:calc(sin(var(--a))*-5deg)}
+.ah-oi{position:absolute;inset:0;border-radius:10px;overflow:hidden;background:#fff;border:2px solid #14110F;box-shadow:4px 4px 0 #14110F;animation:ahFl var(--fd,8s) ease-in-out infinite;--rz:1.4deg}
+.ah-oi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ah-oi b{position:absolute;left:7px;top:6px;font:800 11px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.06em;color:#14110F;background:#fff;border:1.5px solid #14110F;border-radius:5px;padding:3px 5px}
+:root[data-theme="dark"] .ah-oi{border-color:#F4F0E8;box-shadow:4px 4px 0 rgba(244,240,232,.35)}
 @media(max-width:1179px){.ah-orbit{display:none}}
-@media(prefers-reduced-motion:reduce){.ah-orbit{animation:none}.ah-oi,.ah-oi img{animation:none}.ah-oi img:first-child{opacity:1}}
-.ah-card.me .ah-av img{left:0;top:0;bottom:auto;height:100%;width:100%;transform:none}
+@media(prefers-reduced-motion:reduce){.ah-orbit{animation:none}.ah-oi{animation:none}}

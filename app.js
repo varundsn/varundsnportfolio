@@ -1045,26 +1045,3 @@ requestAnimationFrame(frame);
     if(!raf)raf=requestAnimationFrame(tick)});
   hero.addEventListener('pointerleave',()=>{tx=0;ty=0;if(!raf)raf=requestAnimationFrame(tick)});
 })();
-
-/* ======================= HOME: avatar reveal ring on the portrait ======================= */
-(function(){
-  const me=$('.ah-card.me'),ph=me&&$('.ah-ph',me),ring=me&&$('.ah-ring',me);
-  if(!me||!ph||!ring)return;
-  const fine=matchMedia('(pointer:fine)').matches;
-  let tx=0,ty=0,x=0,y=0,r=0,tr=0,raf=0,wander=false,t0=0;
-  const R=()=>me.offsetWidth*.36;
-  const set=()=>{for(const el of [me,ph])for(const[k,v]of[['--mx',x.toFixed(1)+'px'],['--my',y.toFixed(1)+'px'],['--rr',r.toFixed(1)+'px']])el.style.setProperty(k,v);
-    ring.style.opacity=r>2?1:0};
-  const tick=t=>{
-    if(wander){const w=me.offsetWidth,h=me.offsetHeight,s=(t-t0)/1000;tx=w*(.5+.28*Math.sin(s*.8));ty=h*(.45+.25*Math.sin(s*.55+1))}
-    x+=(tx-x)*.22;y+=(ty-y)*.22;r+=(tr-r)*.14;set();
-    raf=(wander||Math.abs(tx-x)>.3||Math.abs(ty-y)>.3||Math.abs(tr-r)>.3)?requestAnimationFrame(tick):0};
-  const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
-  if(fine){
-    me.addEventListener('pointerenter',e=>{const b=me.getBoundingClientRect();x=tx=e.clientX-b.left;y=ty=e.clientY-b.top;tr=R();go()});
-    me.addEventListener('pointermove',e=>{const b=me.getBoundingClientRect();tx=e.clientX-b.left;ty=e.clientY-b.top;tr=R();go()});
-    me.addEventListener('pointerleave',()=>{tr=0;go()});
-  }else if(!RM&&'IntersectionObserver' in window){
-    new IntersectionObserver(es=>{const on=es[0].isIntersecting&&!document.hidden;if(on&&!wander){wander=true;t0=performance.now();tr=R();x=tx=me.offsetWidth*.5;y=ty=me.offsetHeight*.45;go()}else if(!on){wander=false;tr=0;go()}},{threshold:.5}).observe(me);
-  }
-})();
