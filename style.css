@@ -2155,7 +2155,6 @@ html.hf-pre:not(.hf-3) .ah-orbit{animation:none;opacity:0}
   scale:calc(.9 + cos(var(--a))*.1);rotate:calc(sin(var(--a))*-5deg)}
 .ah-oi{position:absolute;inset:0;border-radius:10px;overflow:hidden;background:#fff;border:2px solid #14110F;box-shadow:4px 4px 0 #14110F;animation:ahFl var(--fd,8s) ease-in-out infinite;--rz:1.4deg}
 .ah-oi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ah-oi b{position:absolute;left:7px;top:6px;font:800 11px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.06em;color:#14110F;background:#fff;border:1.5px solid #14110F;border-radius:5px;padding:3px 5px}
 :root[data-theme="dark"] .ah-oi{border-color:#F4F0E8;box-shadow:4px 4px 0 rgba(244,240,232,.35)}
 @media(max-width:1179px){.ah-orbit{display:none}}
 @media(prefers-reduced-motion:reduce){.ah-orbit{animation:none}.ah-oi{animation:none}}
