@@ -1017,7 +1017,7 @@ requestAnimationFrame(frame);
 (function(){
   const typed=$('#ahTyped'),chip=$('#ahChip');if(!typed||!chip)return;
   const W=[['Branding','#5A36D6','#BBA6FF','#EDE6FF','#CDB6FF'],['Websites','#1F5FBF','#A6C8FF','#E3EEFF','#A9CDFF'],['Apps','#0A2FE0','#7C93FF','#E1E6FF','#9DB0FF'],['Packaging','#C4500A','#FFB27A','#FFE6D2','#FFB27A'],['Digital Products','#1E6B3A','#9BE3AE','#E0F8E6','#A6E8B8'],['Experiences','#C0246F','#FFA6CC','#FFE3F0','#FFB3D4']];
-  let wi=0;const paint=()=>{const w=W[wi];chip.style.setProperty('--tc',w[1]);chip.style.setProperty('--g1',w[2]);chip.style.setProperty('--g2',w[3]);chip.style.setProperty('--tcd',w[4])};paint();
+  let wi=0;const paint=()=>{const w=W[wi];chip.style.setProperty('--tc',w[1]);chip.style.setProperty('--g1',w[2]);chip.style.setProperty('--g2',w[3]);chip.style.setProperty('--tcd',w[4]);if(hero)hero.style.setProperty('--ah-ac',w[2])};const hero=$('#home');paint();
   if(RM)return;
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const type=async t=>{chip.classList.add('typing');for(let n=1;n<=t.length;n++){typed.textContent=t.slice(0,n);await sleep(75+Math.random()*55)}chip.classList.remove('typing')};
@@ -1031,4 +1031,17 @@ requestAnimationFrame(frame);
       await erase();wi=(wi+1)%W.length;await sleep(260);paint();await type(W[wi][0]);
     }
   })();
+})();
+
+/* ======================= HOME: pointer-follow depth (fine pointers only) ======================= */
+(function(){
+  const hero=$('#home'),strip=$('.ah-strip');
+  if(!hero||!strip||RM||!matchMedia('(pointer:fine)').matches)return;
+  let tx=0,ty=0,cx=0,cy=0,raf=0;
+  const tick=()=>{cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;strip.style.setProperty('--px',cx.toFixed(3));strip.style.setProperty('--py',cy.toFixed(3));
+    raf=(Math.abs(tx-cx)>.002||Math.abs(ty-cy)>.002)?requestAnimationFrame(tick):0};
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();
+    tx=((e.clientX-r.left)/r.width-.5)*2;ty=Math.max(-1,Math.min(1,((e.clientY-r.top)/Math.min(r.height,900)-.5)*2));
+    if(!raf)raf=requestAnimationFrame(tick)});
+  hero.addEventListener('pointerleave',()=>{tx=0;ty=0;if(!raf)raf=requestAnimationFrame(tick)});
 })();
